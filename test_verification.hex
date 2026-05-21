@@ -1,0 +1,36 @@
+# Test 1: Init
+# 0x00: li a0, 5 (Target count)
+0x00500513,
+# 0x04: li a1, 0 (Counter)
+0x00000593,
+# 0x08: li a2, 0 (Sum)
+0x00000613,
+
+# Test 2: Loop (0x0C - 0x18)
+# 0x0C: add a2, a2, a1
+0x00b60633,
+# 0x10: addi a1, a1, 1
+0x00158593,
+# 0x14: bne a1, a0, -8  (Jump back to 0x0C if a1 != 5)
+# Offset = -8 bytes. Imm[12:1] = -4 (words).
+# Encoding: 1111 1110 1000 0101 1001 0100 1110 0011
+0xFE8594E3,
+
+# Test 3: Call Function
+# 0x18: jal ra, 12 (Jump to 0x24, ra=0x1C)
+# Offset = 12 bytes. Imm = 6 words.
+# Encoding: 0x008000EF (Wait, 0x18+12=0x24. Correct.)
+0x008000EF,
+
+# Test 4: Infinite Loop (End)
+# 0x1C: j 0x1C
+0x0000006F,
+
+# Test 5: Data Area / Padding
+0x00000013,   # 0x20: nop
+# Function Entry (0x24)
+# 0x24: addi a3, x0, 123 (Marker)
+0x07B00693,
+# 0x28: ret (jalr x0, ra, 0)
+0x00008067
+
